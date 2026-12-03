@@ -45,14 +45,14 @@ const heroGuide = document.querySelector("[data-responsive-guide]");
 if (heroGuide) {
   const desktopGuide = window.matchMedia("(min-width: 961px)");
   heroGuide.open = desktopGuide.matches;
-  desktopGuide.addEventListener("change", (event) => {
-    heroGuide.open = event.matches;
-  });
+  desktopGuide.addEventListener("change", (event) => (heroGuide.open = event.matches));
+  // Sisakan tinggi panduan terbuka agar posisi konten beranda tetap stabil.
+  observeGuideSize(heroGuide, desktopGuide);
 }
 
 // 1. Ikuti tata letak navbar yang dipilih CSS berdasarkan ruang dan ukuran teks.
 const menu = document.querySelector(".nav"),
-  toggle = document.querySelector(".menu-toggle");
+  toggle = document.querySelector(".tombol-menu");
 const readingMenuButton = menu?.querySelector(".reading-toggle");
 let compactMenu = false;
 let readingMenuWasCompact;
@@ -65,12 +65,24 @@ function setMenu(open) {
 }
 function syncMenuLayout() {
   if (!menu || !toggle) return;
+  const header = menu.parentElement;
   const nextCompact = window.getComputedStyle(toggle).display !== "none";
-  if (compactMenu === nextCompact) return;
+  const twoRows = window.getComputedStyle(menu).getPropertyValue("--navigasi-dua-baris").trim() === "1";
+  const readingHadFocus = document.activeElement === readingMenuButton;
   const toggleHadFocus = document.activeElement === toggle;
-  compactMenu = nextCompact;
-  setMenu(false);
-  if (!compactMenu && toggleHadFocus) {
+
+  header.classList.toggle("nav-dua-baris", twoRows);
+  if (readingMenuButton) {
+    if (twoRows && menu.contains(readingMenuButton)) menu.before(readingMenuButton);
+    else if (!twoRows && !menu.contains(readingMenuButton)) menu.append(readingMenuButton);
+  }
+  if (compactMenu !== nextCompact) {
+    compactMenu = nextCompact;
+    setMenu(false);
+  }
+  if (readingHadFocus) {
+    (compactMenu && !menuIsOpen() ? toggle : readingMenuButton).focus();
+  } else if (!compactMenu && toggleHadFocus) {
     const activeLink = menu.querySelector('[aria-current="page"]') || menu.querySelector("a");
     activeLink?.focus();
   }
@@ -130,7 +142,7 @@ document.querySelectorAll("dialog").forEach((dialog) =>
 );
 
 // 3. Preferensi baca disimpan di perangkat, dengan fallback jika penyimpanan ditolak.
-const reading = document.querySelector("#reading-panel");
+const reading = document.querySelector("#pengaturan-baca");
 let preferences = { size: "standard", contrast: false, motion: false };
 try {
   const saved = JSON.parse(localStorage.getItem("bondowoso:reading:v1") || "null");
@@ -424,7 +436,7 @@ if (conditions.length) {
     const reset = section.querySelector("[data-reset-checklist]");
     reset.hidden = false;
     reset.addEventListener("click", () => {
-      const dialog = document.querySelector("#reset-panel"),
+      const dialog = document.querySelector("#hapus-tanda-persiapan"),
         confirm = dialog.querySelector("[data-confirm-reset]");
       confirm.onclick = () => {
         boxes.forEach((b) => (b.checked = false));
@@ -561,4 +573,26 @@ if (trackingForm) {
 
   newChallenge();
   trackingForm.querySelector("[data-tracking-fields]").disabled = false;
+}
+
+function observeGuideSize(guide, desktopGuide) {
+  const panel = guide.closest(".hero-aside");
+  const layout = panel.closest(".hero-layout");
+
+  function reserveGuideSpace() {
+    if (!desktopGuide.matches) return;
+    const wasOpen = guide.open;
+    // Ukur versi terbuka, lalu pulihkan keadaan sebelum browser menggambar.
+    if (!wasOpen) guide.open = true;
+    const expandedHeight = panel.getBoundingClientRect().height;
+    if (!wasOpen) guide.open = false;
+    layout.style.setProperty("--tinggi-panduan-terbuka", expandedHeight + "px");
+  }
+
+  reserveGuideSpace();
+  const observer = new ResizeObserver(reserveGuideSpace);
+  observer.observe(panel);
+  const textSize = new MutationObserver(reserveGuideSpace);
+  textSize.observe(document.documentElement, { attributeFilter: ["data-text-size"] });
+  document.fonts.ready.then(reserveGuideSpace);
 }
