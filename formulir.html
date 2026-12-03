@@ -31,9 +31,9 @@
           </span>
         </a>
         <button
-          class="menu-toggle"
+          class="tombol-menu"
           aria-expanded="false"
-          aria-controls="navigation"
+          aria-controls="navigasi-utama"
         >
           <img
             src="assets/icons/Menu.svg"
@@ -44,7 +44,7 @@
           />
           Menu
         </button>
-        <nav class="nav" id="navigation" aria-label="Navigasi utama">
+        <nav class="nav" id="navigasi-utama" aria-label="Navigasi utama">
           <a href="index.html">Beranda</a>
           <a href="lacak-pengajuan.html">Lacak Pengajuan</a>
           <a href="informasi.html">Informasi Publik</a>
@@ -52,7 +52,7 @@
           <a href="bantuan.html" aria-current="page">Bantuan</a>
           <button
             class="reading-toggle button secondary"
-            data-open-dialog="reading-panel"
+            data-open-dialog="pengaturan-baca"
             hidden
           >
             <img
@@ -141,17 +141,17 @@
                 </p>
                 <ul>
                   <li>
-                    <a href="layanan-adopt.html"
+                    <a href="layanan-pengangkatan-anak.html"
                       >Pencatatan pengangkatan anak</a
                     >
                   </li>
                   <li>
-                    <a href="layanan-recognize.html"
+                    <a href="layanan-pengakuan-anak.html"
                       >Pencatatan pengakuan anak</a
                     >
                   </li>
                   <li>
-                    <a href="layanan-legit.html">Pencatatan pengesahan anak</a>
+                    <a href="layanan-pengesahan-anak.html">Pencatatan pengesahan anak</a>
                   </li>
                 </ul>
               </li>
@@ -184,7 +184,7 @@
                 <p>Isi bagian pelaporan kelahiran.</p>
                 <div class="actions">
                   <a class="button secondary" href="assets/formulir/F-2.01A.pdf" target="_blank" rel="noopener noreferrer">Buka formulir (PDF) ↗</a>
-                  <a class="text-link" href="layanan-birth.html">Lihat persyaratan layanan →</a>
+                  <a class="text-link" href="layanan-akta-kelahiran.html">Lihat persyaratan layanan →</a>
                 </div>
               </li>
               <li data-list-item>
@@ -192,7 +192,7 @@
                 <p>Isi bagian pelaporan kematian.</p>
                 <div class="actions">
                   <a class="button secondary" href="assets/formulir/F-2.01A.pdf" target="_blank" rel="noopener noreferrer">Buka formulir (PDF) ↗</a>
-                  <a class="text-link" href="layanan-death.html">Lihat persyaratan layanan →</a>
+                  <a class="text-link" href="layanan-akta-kematian.html">Lihat persyaratan layanan →</a>
                 </div>
               </li>
               <li data-list-item>
@@ -200,7 +200,7 @@
                 <p>Isi data pemohon, anggota keluarga yang pindah, dan alamat tujuan.</p>
                 <div class="actions">
                   <a class="button secondary" href="assets/formulir/F-1.03.pdf" target="_blank" rel="noopener noreferrer">Buka formulir (PDF) ↗</a>
-                  <a class="text-link" href="layanan-move.html">Lihat persyaratan layanan →</a>
+                  <a class="text-link" href="layanan-surat-pindah.html">Lihat persyaratan layanan →</a>
                 </div>
               </li>
               <li data-list-item>
@@ -208,7 +208,7 @@
                 <p>Isi bagian pelaporan perkawinan.</p>
                 <div class="actions">
                   <a class="button secondary" href="assets/formulir/F-2.01B.pdf" target="_blank" rel="noopener noreferrer">Buka formulir (PDF) ↗</a>
-                  <a class="text-link" href="layanan-marriage.html">Lihat persyaratan layanan →</a>
+                  <a class="text-link" href="layanan-pencatatan-perkawinan.html">Lihat persyaratan layanan →</a>
                 </div>
               </li>
               <li data-list-item>
@@ -216,7 +216,7 @@
                 <p>Isi bagian pelaporan perceraian.</p>
                 <div class="actions">
                   <a class="button secondary" href="assets/formulir/F-2.01C.pdf" target="_blank" rel="noopener noreferrer">Buka formulir (PDF) ↗</a>
-                  <a class="text-link" href="layanan-divorce.html">Lihat persyaratan layanan →</a>
+                  <a class="text-link" href="layanan-pencatatan-perceraian.html">Lihat persyaratan layanan →</a>
                 </div>
               </li>
             </ul>
@@ -244,7 +244,7 @@
                   </a>
                 </li>
                 <li>
-                  <a href="faq.html">
+                  <a href="pertanyaan-umum.html">
                     Pertanyaan umum
                     <img
                       src="assets/icons/ArrowRight.svg"
@@ -342,7 +342,7 @@
       </div>
     </footer> 
     </footer>
-    <dialog id="reading-panel" aria-labelledby="reading-title">
+    <dialog id="pengaturan-baca" aria-labelledby="reading-title">
       <div class="dialog-head">
         <h2 id="reading-title">Pengaturan baca</h2>
         <button
@@ -387,7 +387,7 @@
         Kembalikan pengaturan standar
       </button>
     </dialog>
-    <dialog id="needs-panel" aria-labelledby="needs-title">
+    <dialog id="pilih-kebutuhan" aria-labelledby="needs-title">
       <div class="dialog-head">
         <h2 id="needs-title">Apa kebutuhan Anda?</h2>
         <button
@@ -517,7 +517,7 @@
         </a>
       </div>
     </dialog>
-    <dialog id="reset-panel" aria-labelledby="reset-title">
+    <dialog id="hapus-tanda-persiapan" aria-labelledby="reset-title">
       <h2 id="reset-title">Hapus tanda persiapan?</h2>
       <p>
         Hanya tanda pada layanan dan kondisi yang sedang dibuka yang akan
